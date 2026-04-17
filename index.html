@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yan Lucas - Herói 🎉</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at top, #00008B, #000);
+  color: #00BFFF;
+  overflow-x: hidden;
+}
+
+/* TELA DE ENTRADA */
+#entrada {
+  position:fixed;
+  width:100%; height:100%;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#entrada h1 {
+  color:#00BFFF;
+}
+
+#entrada button {
+  padding:15px 30px;
+  background:#00BFFF;
+  border:none;
+  border-radius:20px;
+}
+
+/* MENU */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: linear-gradient(90deg, #00008B, #00BFFF);
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  z-index: 1000;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* SEÇÕES */
+section {
+  padding: 120px 20px;
+  text-align: center;
+}
+
+/* TITULOS */
+h1 {
+  font-size: 3em;
+  color: #00BFFF;
+  text-shadow: 0 0 20px #00BFFF;
+}
+
+h2 {
+  color: #00BFFF;
+}
+
+/* TEXTO */
+p {
+  max-width: 600px;
+  margin: auto;
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 1.1em;
+}
+
+/* BOTÃO */
+button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #00BFFF, #00008B);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00BFFF;
+}
+
+/* GALERIA */
+img {
+  width: 120px;
+  margin: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+img:hover {
+  transform: scale(1.1);
+}
+
+/* PARTÍCULAS */
+.particula {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: #00BFFF;
+  border-radius: 50%;
+  animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* 📱 RESPONSIVO (CELULAR) */
+@media (max-width: 600px) {
+
+  h1 {
+    font-size: 2em;
+  }
+
+  nav {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  section {
+    padding: 100px 15px;
+  }
+
+  img {
+    width: 90px;
+  }
+
+  button {
+    width: 80%;
+  }
+
+  p {
+    max-width: 90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRADA -->
+<div id="entrada">
+  <h1>🔒 Missão Secreta</h1>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<!-- MENU -->
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#mensagem">Missão</a>
+  <a href="#galeria">Fotos</a>
+  <a href="#surpresa">Poder</a>
+</nav>
+
+<section id="inicio">
+  <h1>🦸‍♂️ Yan Lucas 🦸‍♂️</h1>
+  <p id="digitando"></p>
+</section>
+
+<section id="mensagem">
+  <h2>Missão Especial</h2>
+  <p>
+    🦸‍♂️ Sistema de missão ativado: detectado um pequeno herói em dia de celebração especial. Energia elevada, alegria em nível máximo e sorrisos liberados em toda a área. Iniciando protocolo de diversão, brincadeiras e momentos inesquecíveis. Operação em andamento: criar um dia memorável para Yan Lucas.💥⚡
+  </p>
+</section>
+
+<section id="galeria">
+  <h2>Momentos 📸</h2>
+  <img src="homem.png">
+  <img src="super.jpg">
+  <img src="5anos.jpg">
+</section>
+
+<section id="surpresa">
+  <h2>Poder Secreto</h2>
+  <button onclick="surpresa()">Ativar</button>
+  <p id="msg"></p>
+</section>
+
+<script>
+function entrar() {
+  document.getElementById("entrada").style.display = "none";
+}
+
+/* TEXTO DIGITANDO */
+const texto = "🦸‍♂️ Hoje o universo inteiro celebra a chegada de um pequeno grande herói que completa 5 anos de vida! Yan Lucas é cheio de alegria, energia e luz, trazendo felicidade para todos ao seu redor. Que essa nova fase seja repleta de brincadeiras, sorrisos, sonhos e muitas aventuras incríveis. Feliz aniversário, Yan Lucas, que sua história continue sendo linda e cheia de magia! 🎉✨";
+
+let i = 0;
+function escrever() {
+  if (i < texto.length) {
+    document.getElementById("digitando").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escrever, 50);
+  }
+}
+escrever();
+
+/* SURPRESA */
+function surpresa() {
+  document.body.style.background = "#000";
+  document.getElementById("msg").innerHTML =
+    "⚡ Poder Secreto desbloqueado: nível máximo de alegria ativado! O pequeno herói Yan Lucas agora possui o poder da diversão infinita, dos sorrisos sinceros e das aventuras sem fim.⚡";
+}
+
+/* PARTÍCULAS */
+function criarParticula() {
+  const p = document.createElement("div");
+  p.classList.add("particula");
+  p.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 5000);
+}
+setInterval(criarParticula, 250);
+
+/* CLIQUE 💥 */
+document.addEventListener("click", function(e) {
+  const boom = document.createElement("div");
+  boom.innerHTML = "💥";
+  boom.style.position = "absolute";
+  boom.style.left = e.clientX + "px";
+  boom.style.top = e.clientY + "px";
+  boom.style.fontSize = "25px";
+
+  document.body.appendChild(boom);
+  setTimeout(() => boom.remove(), 500);
+});
+</script>
+
+</body>
+</html>
